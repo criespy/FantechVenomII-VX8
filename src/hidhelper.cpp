@@ -96,6 +96,10 @@ void HIDHelper::applyMouseSettings(hid_device *dev, MouseSettings settings) {
     // Apply data
     // RGB
     sendMouseReport(dev, RGB, 0x7f, settings.rgbMode);
+    // RGB Static Color (if in static mode)
+    if(settings.rgbMode == MouseSettings::RGBMode::STATIC) {
+        sendMouseReport(dev, RGB, settings.staticRgbColor, 0x00);
+    }
 
     // Scroll wheel
     sendMouseReport(dev, ScrollWheel, settings.scrollMode, 0x00);

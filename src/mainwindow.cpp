@@ -53,7 +53,7 @@ MainWindow::~MainWindow()
 
 void MainWindow::onEventLoop() {
     if(ui->tabWidget->currentIndex() == 1) { // Only preview in RGB Tab
-        rgbPreview.draw(mouseSettings.rgbMode);
+        rgbPreview.draw(mouseSettings.rgbMode, mouseSettings.staticRgbColor);
     }
 }
 
@@ -73,6 +73,12 @@ void MainWindow::initUIFields(const MouseSettings settings) {
     ui->rgbSuperFast->setChecked(settings.rgbMode == 0x15);
     ui->rgbFast->setChecked(settings.rgbMode == 0x13);
     ui->rgbSlow->setChecked(settings.rgbMode == 0x10);
+
+    // Static RGB Color
+    QRadioButton* colorRadios[] = {ui->rgbStaticRed, ui->rgbStaticPurple, ui->rgbStaticBlue, ui->rgbStaticMagenta};
+    if(settings.staticRgbColor < 4) {
+        colorRadios[settings.staticRgbColor]->setChecked(true);
+    }
 
     // DPI
     for(int i = 0; i < settings.DPI_PROFILES; i++) {
@@ -134,6 +140,25 @@ void MainWindow::on_rgbNone_clicked()
     mouseSettings.rgbMode = MouseSettings::RGBMode::OFF;
 }
 
+void MainWindow::on_rgbStaticRed_clicked()
+{
+    mouseSettings.staticRgbColor = 0;
+}
+
+void MainWindow::on_rgbStaticPurple_clicked()
+{
+    mouseSettings.staticRgbColor = 1;
+}
+
+void MainWindow::on_rgbStaticBlue_clicked()
+{
+    mouseSettings.staticRgbColor = 2;
+}
+
+void MainWindow::on_rgbStaticMagenta_clicked()
+{
+    mouseSettings.staticRgbColor = 3;
+}
 
 void MainWindow::on_applyButton_clicked()
 {

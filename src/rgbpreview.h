@@ -6,7 +6,7 @@
 class RGBPreview {
 public:
     void init(QLabel* displayedMouse, QLabel* baseMouseImage, QList<QLabel*> colorLabels);
-    void draw(int rgb_mode);
+    void draw(int rgb_mode, int staticRgbColor = 2);
 
 private:
     QList<QLabel*> colors;

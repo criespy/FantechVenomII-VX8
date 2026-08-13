@@ -51,6 +51,7 @@ public:
 
     static const int DPI_PROFILES = 4;
     unsigned char rgbMode = 0x10;
+    unsigned char staticRgbColor = 2;  // 0=red, 1=purple, 2=blue, 3=magenta
     unsigned char scrollMode = 0x00;
     int fireRate = 4;
     int activeDpi = 0;

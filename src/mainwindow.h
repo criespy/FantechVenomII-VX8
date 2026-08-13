@@ -22,6 +22,10 @@ public:
 private slots:
 
     void on_rgbSlow_clicked();
+    void on_rgbStaticRed_clicked();
+    void on_rgbStaticPurple_clicked();
+    void on_rgbStaticBlue_clicked();
+    void on_rgbStaticMagenta_clicked();
 
     void on_rgbFast_clicked();
 

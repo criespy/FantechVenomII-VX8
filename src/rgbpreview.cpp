@@ -17,12 +17,12 @@ void RGBPreview::hideLabels() {
     }
 }
 
-void RGBPreview::draw(int rgb_mode) {
+void RGBPreview::draw(int rgb_mode, int staticRgbColor) {
     int speed = rgb_mode - 0x09;
     bool is_static = rgb_mode == MouseSettings::RGBMode::STATIC;
     bool is_off = rgb_mode == MouseSettings::RGBMode::OFF;
 
-    QLabel* &targetLabel = is_off ? colors[colors.size()-1] : is_static ? colors[2] : colors[rgb_color];
+    QLabel* &targetLabel = is_off ? colors[colors.size()-1] : is_static ? colors[staticRgbColor] : colors[rgb_color];
     QPixmap mousePixmap = baseMouseImage->pixmap();
     QPixmap rgbOverlayPixmap = targetLabel->pixmap();
 
