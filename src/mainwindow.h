@@ -4,6 +4,7 @@
 #include "rgbpreview.h"
 #include "mousesettings.h"
 #include <QMainWindow>
+#include <QButtonGroup>
 #include <hidapi/hidapi.h>
 
 QT_BEGIN_NAMESPACE
@@ -84,6 +85,7 @@ private:
     QThread *inputHandlerThread;
     RGBPreview rgbPreview;
     MouseSettings mouseSettings = MouseSettings();
+    QButtonGroup *staticColorGroup;
 
     void onEventLoop();
     char getActionType(int index);

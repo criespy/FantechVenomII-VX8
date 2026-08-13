@@ -17,6 +17,14 @@ MainWindow::MainWindow(QWidget *parent)
 
     hid_init();
     ui->setupUi(this);
+    
+    // Setup button group for static RGB color selection
+    staticColorGroup = new QButtonGroup(this);
+    staticColorGroup->addButton(ui->rgbStaticRed, 0);
+    staticColorGroup->addButton(ui->rgbStaticPurple, 1);
+    staticColorGroup->addButton(ui->rgbStaticBlue, 2);
+    staticColorGroup->addButton(ui->rgbStaticMagenta, 3);
+    
     hid_device *dev = HIDHelper::openMouseInterface(this);
     HIDHelper::applyMouseSettings(dev, mouseSettings); // Apply config on startup, since config is not persistently stored on mouse
     hid_close(dev);
@@ -75,9 +83,21 @@ void MainWindow::initUIFields(const MouseSettings settings) {
     ui->rgbSlow->setChecked(settings.rgbMode == 0x10);
 
     // Static RGB Color
-    QRadioButton* colorRadios[] = {ui->rgbStaticRed, ui->rgbStaticPurple, ui->rgbStaticBlue, ui->rgbStaticMagenta};
-    if(settings.staticRgbColor < 4) {
-        colorRadios[settings.staticRgbColor]->setChecked(true);
+    switch(settings.staticRgbColor) {
+        case 0:
+            ui->rgbStaticRed->setChecked(true);
+            break;
+        case 1:
+            ui->rgbStaticPurple->setChecked(true);
+            break;
+        case 2:
+            ui->rgbStaticBlue->setChecked(true);
+            break;
+        case 3:
+            ui->rgbStaticMagenta->setChecked(true);
+            break;
+        default:
+            ui->rgbStaticBlue->setChecked(true);
     }
 
     // DPI
@@ -142,22 +162,22 @@ void MainWindow::on_rgbNone_clicked()
 
 void MainWindow::on_rgbStaticRed_clicked()
 {
-    mouseSettings.staticRgbColor = 0;
+    mouseSettings.staticRgbColor = staticColorGroup->id(ui->rgbStaticRed);
 }
 
 void MainWindow::on_rgbStaticPurple_clicked()
 {
-    mouseSettings.staticRgbColor = 1;
+    mouseSettings.staticRgbColor = staticColorGroup->id(ui->rgbStaticPurple);
 }
 
 void MainWindow::on_rgbStaticBlue_clicked()
 {
-    mouseSettings.staticRgbColor = 2;
+    mouseSettings.staticRgbColor = staticColorGroup->id(ui->rgbStaticBlue);
 }
 
 void MainWindow::on_rgbStaticMagenta_clicked()
 {
-    mouseSettings.staticRgbColor = 3;
+    mouseSettings.staticRgbColor = staticColorGroup->id(ui->rgbStaticMagenta);
 }
 
 void MainWindow::on_applyButton_clicked()
