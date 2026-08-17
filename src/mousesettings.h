@@ -7,6 +7,25 @@
 class MouseSettings
 {
 public:
+    enum StaticRGBColor {
+        RED = 0,
+        PURPLE = 1,
+        BLUE = 2,
+        MAGENTA = 3
+    };
+
+    static unsigned char normalizeStaticRgbColor(int value) {
+        switch(value) {
+            case RED:
+            case PURPLE:
+            case BLUE:
+            case MAGENTA:
+                return static_cast<unsigned char>(value);
+            default:
+                return BLUE;
+        }
+    }
+
     MouseSettings();
 
     const QString CONFIG_PATH = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
@@ -51,7 +70,7 @@ public:
 
     static const int DPI_PROFILES = 4;
     unsigned char rgbMode = 0x10;
-    unsigned char staticRgbColor = 2;  // 0=red, 1=purple, 2=blue, 3=magenta
+    unsigned char staticRgbColor = BLUE;  // 0=red, 1=purple, 2=blue, 3=magenta
     unsigned char scrollMode = 0x00;
     int fireRate = 4;
     int activeDpi = 0;

@@ -14,7 +14,7 @@ void MouseSettings::loadFromFile() {
     qDebug() << "Reading config from " << CONFIG_PATH;
     QSettings settings(CONFIG_PATH + "/options.ini", QSettings::NativeFormat);
     rgbMode = settings.value("rgb", 0x10).toInt();
-    staticRgbColor = settings.value("staticRgbColor", 2).toInt();
+    staticRgbColor = normalizeStaticRgbColor(settings.value("staticRgbColor", BLUE).toInt());
     scrollMode = settings.value("scrollMode", 0x00).toInt();
 
     // Bindings

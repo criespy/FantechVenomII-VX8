@@ -98,7 +98,8 @@ void HIDHelper::applyMouseSettings(hid_device *dev, MouseSettings settings) {
     sendMouseReport(dev, RGB, 0x7f, settings.rgbMode);
     // RGB Static Color (if in static mode)
     if(settings.rgbMode == MouseSettings::RGBMode::STATIC) {
-        sendMouseReport(dev, RGB, settings.staticRgbColor, 0x00);
+        unsigned char validStaticColor = MouseSettings::normalizeStaticRgbColor(settings.staticRgbColor);
+        sendMouseReport(dev, RGB, 0x0f, validStaticColor);
     }
 
     // Scroll wheel
