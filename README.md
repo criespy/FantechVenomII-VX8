@@ -23,7 +23,7 @@ Credit to AmberIsFrozen
 
 ## Installation & Usage
 **For Debian-based users:**
-- Download the deb from the [release page](#) and install it.
+- Download the deb from the [release page](https://github.com/criespy/FantechVenomII-VX8/releases/) and install it.
 
 
 **Note:**
@@ -37,8 +37,8 @@ A common setup is to add an autostart entry with the program argument `--apply -
 
 ## Build from Source
 ```
-git clone https://github.com/AmberIsFrozen/Instant-A704F-Mouse-Utilities
-cd Instant-A704F-Mouse-Utilities
+git clone https://github.com/criespy/FantechVenomII-VX8
+cd FantechVenomII-VX8
 mkdir build
 cd build
 cmake ..
@@ -49,6 +49,7 @@ To install:
 ```
 make install
 ```
+or just intall the deb package from release page
 
 ## License
 This project is licensed under the MIT License.
