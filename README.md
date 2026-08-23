@@ -25,10 +25,6 @@ Credit to AmberIsFrozen
 **For Debian-based users:**
 - Download the deb from the [release page](https://github.com/criespy/FantechVenomII-VX8/releases/) and install it.
 
-
-**Note:**
-The **Side Button A** and **Side Button B** is intentionally named ambigiously as their meaning may not be the same on some mouse models (A means forward button and B means backward button, however some mouse model have it the other way around). You will have to do some basic testing to figure that out for your own mouse.
-
 ### Flags
 `--apply` - Apply settings to the mouse unattendedly without launching a GUI (As the mouse does not store settings persistently)  
 `--daemon` - Start a background daemon, this is required to handle key input functionalities.
