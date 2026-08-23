@@ -42,8 +42,6 @@ private slots:
 
     void on_mmbComboBox_activated(int index);
 
-    void on_mfdComboBox_activated(int index);
-
     void on_mbdComboBox_activated(int index);
 
     void on_sfdComboBox_activated(int index);

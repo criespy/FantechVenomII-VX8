@@ -123,8 +123,7 @@ void MainWindow::initUIFields(const MouseSettings settings) {
     ui->rmbComboBox->setCurrentIndex(settings.buttons[2].bindedAction);
     ui->sfdComboBox->setCurrentIndex(settings.buttons[3].bindedAction);
     ui->sbdComboBox->setCurrentIndex(settings.buttons[4].bindedAction);
-    ui->mfdComboBox->setCurrentIndex(settings.buttons[5].bindedAction);
-    ui->mbdComboBox->setCurrentIndex(settings.buttons[6].bindedAction);
+    ui->mbdComboBox->setCurrentIndex(settings.buttons[5].bindedAction);
 }
 
 void MainWindow::promptCustomBindingDialog(int buttonIndex) {
@@ -218,16 +217,10 @@ void MainWindow::on_sbdComboBox_activated(int index)
     if(index == 11) promptCustomBindingDialog(4);
 }
 
-void MainWindow::on_mfdComboBox_activated(int index)
+void MainWindow::on_mbdComboBox_activated(int index)
 {
     mouseSettings.buttons[5].bindedAction = index;
     if(index == 11) promptCustomBindingDialog(5);
-}
-
-void MainWindow::on_mbdComboBox_activated(int index)
-{
-    mouseSettings.buttons[6].bindedAction = index;
-    promptCustomBindingDialog(6);
 }
 
 void MainWindow::on_flashRGBButton_clicked()

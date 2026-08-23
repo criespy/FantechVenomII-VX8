@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>A704F Mouse Utilities</string>
+   <string>Fantech VenomII VX8 Utilities</string>
   </property>
   <property name="windowIcon">
    <iconset resource="../resource.qrc">
@@ -528,86 +528,7 @@
             </item>
            </layout>
           </item>
-          <item row="2" column="2">
-           <layout class="QVBoxLayout" name="verticalLayout_4">
-            <item>
-             <widget class="QLabel" name="label_5">
-              <property name="sizePolicy">
-               <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                <horstretch>0</horstretch>
-                <verstretch>0</verstretch>
-               </sizepolicy>
-              </property>
-              <property name="text">
-               <string>Middle Forward Button</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QComboBox" name="mfdComboBox">
-              <item>
-               <property name="text">
-                <string>Left Mouse Click</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>Middle Mouse Click</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>Right Mouse Click</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>Forward</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>Backward</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>DPI Switch</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>Show Desktop</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>Double Click</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>Fire</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>DPI+</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>DPI-</string>
-               </property>
-              </item>
-              <item>
-               <property name="text">
-                <string>Custom...</string>
-               </property>
-              </item>
-             </widget>
-            </item>
-            <item>
+            <item row="2" column="2">
              <layout class="QVBoxLayout" name="verticalLayout_5">
               <item>
                <widget class="QLabel" name="label_6">
@@ -618,7 +539,7 @@
                  </sizepolicy>
                 </property>
                 <property name="text">
-                 <string>Middle Backward Button</string>
+                <string>Middle DPI Button</string>
                 </property>
                </widget>
               </item>
@@ -700,8 +621,6 @@
                </spacer>
               </item>
              </layout>
-            </item>
-           </layout>
           </item>
           <item row="1" column="1" rowspan="2">
            <widget class="QLabel" name="mousePreview1">

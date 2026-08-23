@@ -1,0 +1,4 @@
+706cf0a570aea7ab62e99130adfa1273  etc/udev/rules.d/51-a704f-usb-gaming-mouse.rules
+9684103909a1a77b8d52215b25a5b19b  usr/bin/Fantech_VX8_mouse
+1eb4299f3ba27842a50d76ce5c37cf8a  usr/share/applications/fantech-vx8-mouse.desktop
+4e5ae1caede4a37c382035c3a715f123  usr/share/pixmaps/vx8-mouse.png

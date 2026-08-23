@@ -1,0 +1,11 @@
+Architecture: amd64
+Depends: qt6-base-dev
+Description: Mouse Utilities for the Fantech Venom II VX8 Mouse
+ This is an unofficial program that can be used to configure the Venom II VX8 Mouse by Fantech.
+Homepage: PROGRAM_SRC_URL
+Maintainer:  <>
+Package: fantech-venomiivx8-utilities
+Priority: optional
+Section: devel
+Version: 1.0.9-1
+Installed-Size: 585

@@ -20,8 +20,12 @@ void MouseSettings::loadFromFile() {
     // Bindings
     settings.beginGroup("Bindings");
     int bindings_size = settings.beginReadArray("bindings");
-    for(int i = 0; i < bindings_size; i++) {
-        settings.setArrayIndex(i);
+    for(int i = 0; i < BUTTONS; i++) {
+        int settingsIndex = bindings_size >= 7 && i == 5 ? 6 : i;
+        if(settingsIndex >= bindings_size) {
+            continue;
+        }
+        settings.setArrayIndex(settingsIndex);
         buttons[i].bindedAction = settings.value("action", buttons[i].bindedAction).toInt();
         buttons[i].keyboardCombo = QKeyCombination::fromCombined(settings.value("combo", 0).toInt());
         buttons[i].multimediaKey = settings.value("specialKey", 0).toInt();
@@ -56,7 +60,7 @@ void MouseSettings::saveToFile() const {
     // Bindings
     settings.beginGroup("Bindings");
     settings.beginWriteArray("bindings");
-    for(int i = 0; i < 7; i++) {
+    for(int i = 0; i < BUTTONS; i++) {
         settings.setArrayIndex(i);
         MouseButton btn = buttons[i];
         settings.setValue("name", btn.name);

@@ -1,7 +1,8 @@
 cmake_minimum_required(VERSION 3.31)
 
-project(FantechVenomII-VX8_Mouse VERSION 1.0.2 LANGUAGES CXX)
+project(FantechVenomII-VX8_Mouse VERSION 1.0.9 LANGUAGES CXX)
 include(FetchContent)
+include(GNUInstallDirs)
 
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
@@ -10,9 +11,9 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(PROGRAM_AUTHOR, "AmberFrost")
-set(PROGRAM_AUTHOR_EMAIL, "amberfrost@lx862.com")
-set(PROGRAM_SRC_URL, "https://github.com/AmberIsFrozen/Instant-A704F-Mouse-Utilities")
+set(PROGRAM_AUTHOR, "riespratama")
+set(PROGRAM_AUTHOR_EMAIL, "riespratama@gmail.com")
+set(PROGRAM_SRC_URL, "https://github.com/criespy/FantechVenomII-VX8")
 
 find_package(QT NAMES Qt6 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
@@ -39,31 +40,31 @@ set(PROJECT_SOURCES
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
-    qt_add_executable(A704F_Mouse
+    qt_add_executable(Fantech_VX8_mouse
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
     )
 # Define target properties for Android with Qt 6 as:
-#    set_property(TARGET A704F_Mouse APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
+#    set_property(TARGET Fantech_VX8_mouse APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
 #                 ${CMAKE_CURRENT_SOURCE_DIR}/android)
 # For more information, see https://doc.qt.io/qt-6/qt-add-executable.html#target-creation
 else()
     if(ANDROID)
-        add_library(A704F_Mouse SHARED
+        add_library(Fantech_VX8_mouse SHARED
             ${PROJECT_SOURCES}
         )
 # Define properties for Android with Qt 5 after find_package() calls as:
 #    set(ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android")
     else()
-        add_executable(A704F_Mouse
+        add_executable(Fantech_VX8_mouse
             ${PROJECT_SOURCES}
         )
     endif()
 endif()
 
-target_link_libraries(A704F_Mouse PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
+target_link_libraries(Fantech_VX8_mouse PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
 
-set_target_properties(A704F_Mouse PROPERTIES
+set_target_properties(Fantech_VX8_mouse PROPERTIES
     MACOSX_BUNDLE_GUI_IDENTIFIER my.example.com
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
@@ -71,14 +72,14 @@ set_target_properties(A704F_Mouse PROPERTIES
     WIN32_EXECUTABLE TRUE
 )
 
-install(TARGETS A704F_Mouse
+install(TARGETS Fantech_VX8_mouse
     BUNDLE DESTINATION .
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
 if(QT_VERSION_MAJOR EQUAL 6)
-    qt_finalize_executable(A704F_Mouse)
+    qt_finalize_executable(Fantech_VX8_mouse)
 endif()
 
 set(BUILD_SHARED_LIBS FALSE)
@@ -91,14 +92,13 @@ FetchContent_Declare(
 
 
 FetchContent_MakeAvailable(hidapi)
-target_link_libraries(A704F_Mouse PUBLIC hidapi::hidapi)
+target_link_libraries(Fantech_VX8_mouse PUBLIC hidapi::hidapi)
 
 set(CMAKE_INSTALL_PREFIX /usr)
 
-install(TARGETS A704F_Mouse DESTINATION bin)
 install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/51-a704f-usb-gaming-mouse.rules DESTINATION /etc/udev/rules.d)
-install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/img/tray.png RENAME a704f-mouse.png DESTINATION share/pixmaps)
-install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/a704f-mouse.desktop DESTINATION share/applications)
+install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/img/tray.png RENAME vx8-mouse.png DESTINATION ${CMAKE_INSTALL_DATADIR}/pixmaps)
+install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/fantech-vx8-mouse.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 
 set(CPACK_GENERATOR "DEB")
 set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
@@ -108,7 +108,7 @@ set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE amd64)
 # set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
 # set(CPACK_DEBIAN_PACKAGE_GENERATE_SHLIBS ON)
 
-set(CPACK_DEBIAN_PACKAGE_NAME "instant-a704f-mouse-utilities")
+set(CPACK_DEBIAN_PACKAGE_NAME "fantech-venomIIVX8-utilities")
 
 set(CPACK_DEBIAN_PACKAGE_VERSION ${CMAKE_PROJECT_VERSION})
 set(CPACK_DEBIAN_PACKAGE_RELEASE 1)
@@ -117,10 +117,10 @@ set(CPACK_DEBIAN_PACKAGE_RELEASE 1)
 # string(TIMESTAMP NOW "%s")
 # set(CPACK_DEBIAN_PACKAGE_RELEASE ${NOW})
 
-set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Mouse Utilities for the Instant A704/A704F Mouse")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Mouse Utilities for the Fantech Venom II VX8 Mouse")
 
 set(CPACK_PACKAGE_DESCRIPTION
-"This is an unofficial program that can be used to configure the A704/A704F Mouse by Instant Microelectronics.")
+"This is an unofficial program that can be used to configure the Venom II VX8 Mouse by Fantech.")
 
 set(CPACK_DEBIAN_PACKAGE_MAINTAINER "${PROGRAM_AUTHOR} <${PROGRAM_AUTHOR_EMAIL}>")
 set(CPACK_DEBIAN_PACKAGE_HOMEPAGE PROGRAM_SRC_URL)
