@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.31)
 
-project(A704F_Mouse VERSION 1.0.2 LANGUAGES CXX)
+project(FantechVenomII-VX8_Mouse VERSION 1.0.2 LANGUAGES CXX)
 include(FetchContent)
 
 set(CMAKE_AUTOUIC ON)

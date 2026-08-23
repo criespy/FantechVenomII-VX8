@@ -8,7 +8,7 @@
 #include <QStyleFactory>
 #include <QCommandLineParser>
 
-#define APP_NAME "A704F-Mouse-Utilities"
+#define APP_NAME "FantechVenomII-VX8-Utilities"
 
 enum CLIResult {
     LAUNCH_DAEMON,
