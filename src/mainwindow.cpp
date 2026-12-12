@@ -8,6 +8,7 @@
 #include <QTimer>
 #include <QThread>
 #include <QStandardPaths>
+#include <utility>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -69,6 +70,7 @@ void MainWindow::handleSpecialInput(unsigned char type, unsigned char mouseKeyPr
     if(type == 0x06) { // Button Pressed or Released
         if(dpi != 0x80) { // button not released (Pressed)
             mouseSettings.activeDpi = dpi;
+            syncStaticColorFromActiveDpi();
             updateDpiUI();
         }
     }
@@ -150,7 +152,7 @@ void MainWindow::on_rgbSuperFast_clicked()
 
 void MainWindow::on_rgbStatic_clicked()
 {
-    mouseSettings.rgbMode = MouseSettings::RGBMode::STATIC;
+    selectStaticColor(mouseSettings.staticRgbColor);
 }
 
 
@@ -159,24 +161,57 @@ void MainWindow::on_rgbNone_clicked()
     mouseSettings.rgbMode = MouseSettings::RGBMode::OFF;
 }
 
+// Picking a static colour swaps the current DPI profile into
+// that colour's slot (red=2, purple=3, blue=0, magenta=1), so
+// the LED shows the chosen colour at the same cursor speed.
+// The DPI tab is refreshed so the new cycle order is visible;
+// the swap is saved on Apply like every other setting.
+void MainWindow::selectStaticColor(int color)
+{
+    int targetProfile = MouseSettings::dpiProfileForStaticColor(color);
+    if(targetProfile != mouseSettings.activeDpi) {
+        std::swap(mouseSettings.dpiProfiles[mouseSettings.activeDpi],
+                  mouseSettings.dpiProfiles[targetProfile]);
+        mouseSettings.activeDpi = targetProfile;
+    }
+    mouseSettings.staticRgbColor = MouseSettings::normalizeStaticRgbColor(color);
+    mouseSettings.rgbMode = MouseSettings::RGBMode::STATIC;
+    ui->rgbStatic->setChecked(true);
+    updateDpiUI();
+}
+
+// In static mode the colour follows the active DPI profile,
+// so a DPI change (GUI radio or the mouse DPI button) also
+// changes the static colour. Keep the colour radios and the
+// preview in sync with what the LED will actually show.
+void MainWindow::syncStaticColorFromActiveDpi()
+{
+    if(mouseSettings.rgbMode != MouseSettings::RGBMode::STATIC) return;
+    mouseSettings.staticRgbColor =
+        MouseSettings::staticColorForDpiProfile(mouseSettings.activeDpi);
+    if(QAbstractButton *button = staticColorGroup->button(mouseSettings.staticRgbColor)) {
+        button->setChecked(true);
+    }
+}
+
 void MainWindow::on_rgbStaticRed_clicked()
 {
-    mouseSettings.staticRgbColor = staticColorGroup->id(ui->rgbStaticRed);
+    selectStaticColor(staticColorGroup->id(ui->rgbStaticRed));
 }
 
 void MainWindow::on_rgbStaticPurple_clicked()
 {
-    mouseSettings.staticRgbColor = staticColorGroup->id(ui->rgbStaticPurple);
+    selectStaticColor(staticColorGroup->id(ui->rgbStaticPurple));
 }
 
 void MainWindow::on_rgbStaticBlue_clicked()
 {
-    mouseSettings.staticRgbColor = staticColorGroup->id(ui->rgbStaticBlue);
+    selectStaticColor(staticColorGroup->id(ui->rgbStaticBlue));
 }
 
 void MainWindow::on_rgbStaticMagenta_clicked()
 {
-    mouseSettings.staticRgbColor = staticColorGroup->id(ui->rgbStaticMagenta);
+    selectStaticColor(staticColorGroup->id(ui->rgbStaticMagenta));
 }
 
 void MainWindow::on_applyButton_clicked()
@@ -238,8 +273,10 @@ void MainWindow::on_flashRGBButton_clicked()
 void MainWindow::updateDpiUI() {
     for(int i = 0; i < mouseSettings.DPI_PROFILES; i++) {
         QRadioButton* radio = i == 0 ? ui->dpi1Radio : i == 1 ? ui->dpi2Radio : i == 2 ? ui->dpi3Radio : ui->dpi4Radio;
+        QCheckBox* enabled_cb = i == 0 ? ui->dpi1Enabled : i == 1 ? ui->dpi2Enabled : i == 2 ? ui->dpi3Enabled : ui->dpi4Enabled;
         QLabel* label = i == 0 ? ui->dpi1Value : i == 1 ? ui->dpi2Value : i == 2 ? ui->dpi3Value : ui->dpi4Value;
         radio->setChecked(i == mouseSettings.activeDpi);
+        enabled_cb->setChecked(mouseSettings.dpiProfiles[i].enabled);
         label->setText(QString::number(mouseSettings.dpiProfiles[i].getReadableDPI()));
     }
 
@@ -250,6 +287,7 @@ void MainWindow::updateDpiUI() {
 void MainWindow::on_dpi1Radio_clicked()
 {
     mouseSettings.activeDpi = 0;
+    syncStaticColorFromActiveDpi();
     updateDpiUI();
 }
 
@@ -257,6 +295,7 @@ void MainWindow::on_dpi1Radio_clicked()
 void MainWindow::on_dpi2Radio_clicked()
 {
     mouseSettings.activeDpi = 1;
+    syncStaticColorFromActiveDpi();
     updateDpiUI();
 }
 
@@ -264,6 +303,7 @@ void MainWindow::on_dpi2Radio_clicked()
 void MainWindow::on_dpi3Radio_clicked()
 {
     mouseSettings.activeDpi = 2;
+    syncStaticColorFromActiveDpi();
     updateDpiUI();
 }
 
@@ -271,6 +311,7 @@ void MainWindow::on_dpi3Radio_clicked()
 void MainWindow::on_dpi4Radio_clicked()
 {
     mouseSettings.activeDpi = 3;
+    syncStaticColorFromActiveDpi();
     updateDpiUI();
 }
 

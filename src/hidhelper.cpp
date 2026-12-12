@@ -1,5 +1,6 @@
 #include "hidhelper.h"
 #include "mousesettings.h"
+#include <utility>
 #include <QApplication>
 #include <QMessageBox>
 #include <QString>
@@ -93,13 +94,21 @@ void HIDHelper::sendRawMouseReport(hid_device *dev, unsigned char updateType, un
 }
 
 void HIDHelper::applyMouseSettings(hid_device *dev, MouseSettings settings) {
-    // Apply data
-    // RGB
-    sendMouseReport(dev, RGB, 0x7f, settings.rgbMode);
-    // RGB Static Color (if in static mode)
+    // Static colour is the active DPI profile's colour in
+    // firmware (see MouseSettings::dpiProfileForStaticColor).
+    // If the saved colour's slot is not the active profile
+    // (e.g. an old config, or --apply/--daemon), swap the
+    // profiles in this local copy so the current cursor speed
+    // moves into the colour's slot. Settings passed by value,
+    // so the saved profile order is not changed here; the GUI
+    // colour picker performs the visible, saved swap.
     if(settings.rgbMode == MouseSettings::RGBMode::STATIC) {
-        unsigned char validStaticColor = MouseSettings::normalizeStaticRgbColor(settings.staticRgbColor);
-        sendMouseReport(dev, RGB, 0x0f, validStaticColor);
+        int targetProfile = MouseSettings::dpiProfileForStaticColor(settings.staticRgbColor);
+        if(targetProfile != settings.activeDpi) {
+            std::swap(settings.dpiProfiles[settings.activeDpi],
+                      settings.dpiProfiles[targetProfile]);
+            settings.activeDpi = targetProfile;
+        }
     }
 
     // Scroll wheel
@@ -124,4 +133,10 @@ void HIDHelper::applyMouseSettings(hid_device *dev, MouseSettings settings) {
         int profileBits = 0x08 + i;
         sendMouseReport(dev, DPI, settings.activeDpi, (dpiProfile.dpiValue << 4) | profileBits, enabledDpiBit);
     }
+
+    // RGB last, after DPI, so the final LED effect is the
+    // chosen mode in the active profile's colour. No colour
+    // packet exists; sending one only switches the LED to
+    // single-colour breathing (mode 0x00).
+    sendMouseReport(dev, RGB, 0x7f, settings.rgbMode);
 }

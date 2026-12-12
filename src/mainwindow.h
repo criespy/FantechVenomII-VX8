@@ -89,6 +89,8 @@ private:
     char getActionType(int index);
     void initUIFields(const MouseSettings settings);
     void promptCustomBindingDialog(int buttonIndex);
+    void selectStaticColor(int color);
+    void syncStaticColorFromActiveDpi();
     void handleSpecialInput(unsigned char type, unsigned char mouseKeyPressed, unsigned char dpi);
 };
 #endif // MAINWINDOW_H

@@ -26,6 +26,30 @@ public:
         }
     }
 
+    // Single-colour LED colour is tied to the active DPI profile
+    // index in firmware (verified by packet probing, 2026-12-12):
+    //   profile 0 = blue, 1 = magenta, 2 = red, 3 = purple.
+    // There is no separate static-colour command.
+    static int dpiProfileForStaticColor(int color) {
+        switch(normalizeStaticRgbColor(color)) {
+            case RED:     return 2;
+            case PURPLE:  return 3;
+            case BLUE:    return 0;
+            case MAGENTA: return 1;
+            default:      return 0;
+        }
+    }
+
+    static unsigned char staticColorForDpiProfile(int profile) {
+        switch(profile) {
+            case 0:  return BLUE;
+            case 1:  return MAGENTA;
+            case 2:  return RED;
+            case 3:  return PURPLE;
+            default: return BLUE;
+        }
+    }
+
     MouseSettings();
 
     const QString CONFIG_PATH = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
